@@ -1,0 +1,35 @@
+# Asks every platform for real, once a week and on demand, so a broken source is noticed.
+name: Live sources
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["skills/atomos-omniread/scripts/omniread.py", ".github/workflows/live.yml"]
+permissions:
+  contents: read
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test every source
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python skills/atomos-omniread/scripts/omniread.py doctor
+      - name: Search, read, quote and verify, end to end
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          O="python skills/atomos-omniread/scripts/omniread.py"
+          $O search "standing desk" --limit 2 | cut -c1-300 | head -120
+          $O read https://news.ycombinator.com/item?id=8863 --max 1500
+          ID=$($O read https://arxiv.org/abs/1706.03762 --json | python -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          printf 'The paper proposes "a new simple network architecture, the Transformer" [%s].\n' "$ID" > draft.md
+          $O verify draft.md --fresh
+          $O cite draft.md

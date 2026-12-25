@@ -1,0 +1,8 @@
+{
+  "name": "atomos-omniread",
+  "description": "Atomos Omniread, by Atomos Technologies: read every platform and prove every quote.",
+  "owner": {"name": "Atomos Technologies", "email": "care@atomostechnologies.com", "url": "https://atomostechnologies.com"},
+  "plugins": [
+    {"name": "omniread", "source": "./", "description": "Read every platform and prove every quote. By Atomos Technologies."}
+  ]
+}

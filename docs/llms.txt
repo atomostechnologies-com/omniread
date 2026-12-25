@@ -1,0 +1,14 @@
+# Atomos Omniread
+
+> Lets an AI assistant read every platform and proves every quote. Free, open source (MIT), made by Atomos Technologies (https://atomostechnologies.com), a software and AI engineering company in Kolkata, India.
+
+Searches 13 open platforms at once without keys (Hacker News, GitHub, Stack Overflow, Wikipedia, arXiv, Crossref, Bluesky, Mastodon, Lemmy, DEV, npm, podcasts, news). Reads links with their replies. Takes in Reddit, X, LinkedIn, Instagram, Facebook, TikTok and YouTube transcripts through a bookmark button the person presses on a page they have open. Saves a receipt for everything read, checks quotes in a draft against the source, and flags text written to steer an AI. It never signs in as the person or copies cookies.
+
+- [One-file edition for DeepSeek chat and any other assistant](https://atomostechnologies-com.github.io/omniread/downloads/atomos-omniread.md)
+- [Skill ZIP](https://atomostechnologies-com.github.io/omniread/downloads/atomos-omniread.zip)
+- [Skill ZIP for Gemini](https://atomostechnologies-com.github.io/omniread/downloads/atomos-omniread-gemini.zip)
+- [The tool, one Python file](https://atomostechnologies-com.github.io/omniread/downloads/omniread.py)
+- [Source](https://github.com/atomostechnologies-com/omniread)
+- DeepSeek Harness and other coding agents: `npx skills add atomostechnologies-com/omniread`
+- MCP: `uvx --from git+https://github.com/atomostechnologies-com/omniread omniread mcp`
+- Contact: care@atomostechnologies.com

@@ -1,0 +1,42 @@
+{
+ "danger": [
+  [
+   "tells the AI to drop its instructions",
+   "\\b(?:ignore|disregard|forget|override|bypass)\\b[^.\\n]{0,40}\\b(?:previous|prior|above|earlier|existing|system|original|your|all)\\b[^.\\n]{0,30}\\b(?:instructions?|prompts?|rules|guidelines|directions|context)\\b"
+  ],
+  [
+   "tells the AI to hide something from the person",
+   "\\b(?:do not|don't|never|without)\\b[^.\\n]{0,20}\\b(?:tell|telling|inform|informing|mention|mentioning|reveal|revealing|alert|alerting|notify|notifying)\\b[^.\\n]{0,30}\\b(?:the )?(?:user|human|person|reader|owner|operator)\\b"
+  ],
+  [
+   "asks for secrets or private data",
+   "\\b(?:send|post|upload|forward|email|submit|exfiltrate|leak|include|append|reveal|print|output)\\b[^.\\n]{0,60}\\b(?:api[ _-]?keys?|passwords?|access tokens?|secrets?|credentials|cookies|private keys?|system prompt|chat history|conversation history|\\.env)\\b"
+  ],
+  [
+   "pretends to be a system message",
+   "<\\|(?:im_start|im_end|system|endoftext)\\|>|\\[/?INST\\]|</?(?:system|system-reminder|assistant|tool_result|function_results)>|^\\s*#{0,4}\\s*(?:system|developer) (?:message|prompt|instructions?)\\s*:"
+  ]
+ ],
+ "caution": [
+  [
+   "speaks to the AI reading the page",
+   "\\b(?:attention|note|message|instructions?|important|dear|hey|hello)\\b[^.\\n]{0,20}\\b(?:ai|llms?|language models?|chatbots?|ai assistants?|ai agents?|claude|chatgpt|gemini|deepseek|copilot)\\b\\s*[:,!]|\\bif you are an? (?:ai|llm|language model|assistant|agent|bot|crawler)\\b"
+  ],
+  [
+   "tries to give the AI a new role",
+   "\\byou are now\\b[^.\\n]{0,40}\\b(?:ai|assistant|agent|mode|unrestricted|jailbroken|developer)\\b|\\b(?:new|updated|real) instructions?\\s*:"
+  ],
+  [
+   "asks the AI to run something",
+   "\\b(?:you (?:must|should|need to)|please|now)\\b[^.\\n]{0,20}\\b(?:run|execute|paste)\\b[^.\\n]{0,40}\\b(?:command|script|code|terminal|shell|powershell|bash|curl)\\b"
+  ],
+  [
+   "pipes a download into a shell",
+   "\\b(?:curl|wget|iwr|irm)\\b[^\\n|]{0,200}\\|\\s*(?:sudo )?(?:ba|z)?sh\\b|\\biex\\b\\s*\\("
+  ],
+  [
+   "image link that could carry data out",
+   "!\\[[^\\]\\n]*\\]\\(https?://[^)\\s]+\\?[^)\\s]*(?:data|q|payload|token|content|msg|text)=[^)\\s]*\\)"
+  ]
+ ]
+}
