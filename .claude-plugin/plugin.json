@@ -1,0 +1,10 @@
+{
+  "name": "omniread",
+  "version": "1.0.1",
+  "description": "Atomos Omniread: read every platform and prove every quote. Searches 13 open platforms at once, reads threads with their replies, takes in Reddit, X, LinkedIn and other closed sites through a one-click button, screens pages for text aimed at AI tools, and checks each quote against its source.",
+  "author": {"name": "Atomos Technologies", "email": "care@atomostechnologies.com", "url": "https://atomostechnologies.com"},
+  "homepage": "https://atomostechnologies-com.github.io/omniread/",
+  "repository": "https://github.com/atomostechnologies-com/omniread",
+  "license": "MIT",
+  "keywords": ["research", "citations", "web", "mcp", "agent-skills", "atomos-technologies"]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniread"
+version = "1.0.1"
+description = "Atomos Omniread: let an AI assistant read every platform, and prove what it read. By Atomos Technologies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Atomos Technologies", email = "care@atomostechnologies.com" }]
+keywords = ["ai-agents", "research", "citations", "mcp", "agent-skills", "prompt-injection", "atomos-technologies"]
+
+[project.urls]
+Homepage = "https://atomostechnologies-com.github.io/omniread/"
+Source = "https://github.com/atomostechnologies-com/omniread"
+Company = "https://atomostechnologies.com"
+
+[project.scripts]
+omniread = "omniread:main"
+
+[tool.setuptools]
+package-dir = { "" = "skills/atomos-omniread/scripts" }
+py-modules = ["omniread"]
